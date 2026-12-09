@@ -37,7 +37,7 @@ export function ExperienceSection({
           role="group"
           aria-label={dictionary.experience.filterLabel}
           className="no-print"
-          sx={{ mb: 4 }}
+          sx={{ mb: 2 }}
         >
           {ROLE_FILTERS.map((filterKey) => {
             const isActive = selectedRole === filterKey;
@@ -50,10 +50,15 @@ export function ExperienceSection({
                 variant={isActive ? 'filled' : 'outlined'}
                 aria-pressed={isActive}
                 onClick={() => onSelectRole(filterKey)}
+                sx={{ height: { xs: 40, sm: 32 } }}
               />
             );
           })}
         </Stack>
+
+        <Typography variant="body2" color="text.secondary" role="status" className="no-print" sx={{ mb: 4 }}>
+          {dictionary.experience.showingCount(filteredItems.length, dictionary.experience.items.length)}
+        </Typography>
 
         <Stack
           spacing={4}
@@ -97,7 +102,12 @@ export function ExperienceSection({
                 {item.company}
               </Typography>
 
-              <Typography variant="subtitle1" color="primary.main" sx={{ fontWeight: 600, mb: 1.5 }}>
+              <Typography
+                variant="subtitle1"
+                component="p"
+                color="primary.main"
+                sx={{ fontWeight: 600, mb: 1.5 }}
+              >
                 {item.role}
               </Typography>
 

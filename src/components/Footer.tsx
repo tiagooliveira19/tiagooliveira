@@ -38,6 +38,7 @@ export function Footer({ dictionary }: FooterProps) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 0.5,
+              py: 1,
               fontSize: '0.9rem',
               '&:hover': { color: 'primary.main' },
             }}

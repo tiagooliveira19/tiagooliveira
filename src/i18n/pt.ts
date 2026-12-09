@@ -16,6 +16,7 @@ export const pt: Dictionary = {
     contact: 'Contato',
     openMenu: 'Abrir menu de navegação',
     closeMenu: 'Fechar menu de navegação',
+    primaryLabel: 'Navegação principal',
   },
   theme: {
     toDark: 'Ativar modo escuro',
@@ -29,7 +30,6 @@ export const pt: Dictionary = {
   hero: {
     kicker: 'Backend · Tech Lead · Product Owner',
     name: 'Tiago Oliveira',
-    location: 'Juiz de Fora, MG · Brasil',
     lead: '10 anos construindo sistemas escaláveis em fintech, healthtech e edtech — com foco em backend, arquitetura e liderança técnica.',
     ctaCv: 'Baixar currículos',
     ctaContact: 'Falar comigo',
@@ -84,6 +84,8 @@ export const pt: Dictionary = {
     title: 'Experiência profissional',
     intro: 'Trajetória em produtos digitais de alta criticidade, unindo entrega backend, liderança técnica e visão de produto.',
     filterLabel: 'Filtrar experiência por perfil',
+    showingCount: (visibleCount: number, totalCount: number) =>
+      `Exibindo ${visibleCount} de ${totalCount} experiências`,
     filters: {
       all: 'Todas',
       backend: 'Backend',
@@ -292,9 +294,6 @@ export const pt: Dictionary = {
   contact: {
     title: 'Contato',
     intro: 'Vamos conversar sobre desafios de backend, arquitetura, produto ou liderança técnica.',
-    linkedin: 'LinkedIn',
-    github: 'GitHub',
-    email: 'E-mail',
     copyEmail: 'Copiar e-mail',
     emailCopied: 'E-mail copiado para a área de transferência.',
     emailCopyError: 'Não foi possível copiar o e-mail automaticamente.',

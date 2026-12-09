@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { CONTACT_LINKS } from '../constants/contact';
+import { dictionaries } from '../i18n';
 
 describe('App', () => {
   beforeEach(() => {
@@ -71,5 +72,31 @@ describe('App', () => {
 
     expect(writeText).toHaveBeenCalledWith(CONTACT_LINKS.email);
     expect(await screen.findByText(/e-mail copiado/i)).toBeInTheDocument();
+  });
+
+  it('exposes contact links by their visible text', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: CONTACT_LINKS.linkedinDisplay })).toHaveAttribute(
+      'href',
+      CONTACT_LINKS.linkedinUrl,
+    );
+    expect(screen.getByRole('link', { name: CONTACT_LINKS.githubDisplay })).toHaveAttribute(
+      'href',
+      CONTACT_LINKS.githubUrl,
+    );
+  });
+
+  it('announces how many experiences match the selected filter', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Full Stack' }));
+
+    const experiences = dictionaries.pt.experience.items;
+    const fullstackCount = experiences.filter((item) => item.roles.includes('fullstack')).length;
+    expect(screen.getByRole('status')).toHaveTextContent(
+      dictionaries.pt.experience.showingCount(fullstackCount, experiences.length),
+    );
   });
 });

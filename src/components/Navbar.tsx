@@ -107,7 +107,7 @@ export function Navbar({
 
             <Box
               component="nav"
-              aria-label="Primary"
+              aria-label={dictionary.nav.primaryLabel}
               sx={{
                 display: { xs: 'none', md: 'flex' },
                 alignItems: 'center',
@@ -169,7 +169,7 @@ export function Navbar({
                       onClick={() => onChangeLocale(code)}
                       sx={{
                         minWidth: '2.45rem',
-                        height: '2.15rem',
+                        height: { xs: '2.5rem', md: '2.15rem' },
                         px: 1,
                         py: 0,
                         fontSize: '0.82rem',
@@ -187,8 +187,8 @@ export function Navbar({
                   aria-label={themeTooltip}
                   size="small"
                   sx={{
-                    width: '2.15rem',
-                    height: '2.15rem',
+                    width: { xs: '2.5rem', md: '2.15rem' },
+                    height: { xs: '2.5rem', md: '2.15rem' },
                     border: '1px solid',
                     borderColor: 'divider',
                     bgcolor: 'background.paper',
@@ -209,8 +209,8 @@ export function Navbar({
                 size="small"
                 sx={{
                   display: { xs: 'inline-flex', md: 'none' },
-                  width: '2.15rem',
-                  height: '2.15rem',
+                  width: { xs: '2.5rem', md: '2.15rem' },
+                  height: { xs: '2.5rem', md: '2.15rem' },
                   border: '1px solid',
                   borderColor: 'divider',
                   bgcolor: 'background.paper',

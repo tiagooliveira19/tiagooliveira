@@ -9,6 +9,7 @@ export function createAppTheme(mode: ThemeMode) {
   const textPrimary = isDark ? '#efeee9' : '#1a221c';
   const textSecondary = isDark ? '#a6a9a4' : '#4d5a50';
   const borderColor = isDark ? '#2b2f2c' : '#c9c2b0';
+  const interactiveBorderColor = isDark ? '#6f776f' : '#8c8575';
   const accentMain = isDark ? '#6fbf95' : '#1f5c45';
   const accentHover = isDark ? '#8fd0ac' : '#174836';
 
@@ -79,11 +80,30 @@ export function createAppTheme(mode: ThemeMode) {
           'section[id]': {
             scrollMarginTop: '5rem',
           },
+          'a:focus-visible, button:focus-visible, [role="button"]:focus-visible': {
+            outline: `2px solid ${accentMain}`,
+            outlineOffset: '3px',
+          },
+          '@media (prefers-reduced-motion: reduce)': {
+            '*, *::before, *::after': {
+              animationDuration: '0.01ms !important',
+              transitionDuration: '0.01ms !important',
+              scrollBehavior: 'auto !important',
+            },
+          },
           '@media print': {
             body: {
               backgroundColor: '#ffffff !important',
               backgroundImage: 'none !important',
               color: '#111111 !important',
+            },
+            'body *': {
+              color: '#111111 !important',
+              borderColor: '#cccccc !important',
+            },
+            '.MuiPaper-root, .MuiChip-root': {
+              backgroundColor: '#ffffff !important',
+              boxShadow: 'none !important',
             },
             '.no-print': {
               display: 'none !important',
@@ -123,7 +143,7 @@ export function createAppTheme(mode: ThemeMode) {
             },
           },
           outlined: {
-            borderColor,
+            borderColor: interactiveBorderColor,
             '&:hover': {
               borderColor: accentMain,
               backgroundColor: alpha(accentMain, 0.08),
@@ -140,6 +160,9 @@ export function createAppTheme(mode: ThemeMode) {
           outlined: {
             borderColor,
             backgroundColor: bgPaper,
+            '&.MuiChip-clickable': {
+              borderColor: interactiveBorderColor,
+            },
           },
         },
       },

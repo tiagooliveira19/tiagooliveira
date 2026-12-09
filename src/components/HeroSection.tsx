@@ -1,6 +1,5 @@
-import { Avatar, Box, Button, Container, Divider, Stack, Typography } from '@mui/material';
+import { Avatar, Box, Button, Container, Paper, Stack, Typography } from '@mui/material';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import type { Dictionary } from '../types/content';
 
@@ -47,26 +46,18 @@ export function HeroSection({ dictionary }: HeroSectionProps) {
             />
 
             <Stack spacing={2} sx={{ maxWidth: '42rem' }}>
-              <Stack direction="row" spacing={2} flexWrap="wrap" alignItems="center" useFlexGap>
-                <Typography
-                  variant="overline"
-                  color="primary.main"
-                  sx={{
-                    fontWeight: 700,
-                    letterSpacing: '0.09em',
-                    fontSize: '0.85rem',
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {dictionary.hero.kicker}
-                </Typography>
-                <Stack direction="row" spacing={0.5} alignItems="center" color="text.secondary">
-                  <LocationOnOutlinedIcon sx={{ fontSize: '1rem' }} />
-                  <Typography variant="body2" color="text.secondary">
-                    {dictionary.hero.location}
-                  </Typography>
-                </Stack>
-              </Stack>
+              <Typography
+                variant="overline"
+                color="primary.main"
+                sx={{
+                  fontWeight: 700,
+                  letterSpacing: '0.09em',
+                  fontSize: '0.85rem',
+                  lineHeight: 1.4,
+                }}
+              >
+                {dictionary.hero.kicker}
+              </Typography>
 
               <Typography
                 id="hero-name"
@@ -108,29 +99,57 @@ export function HeroSection({ dictionary }: HeroSectionProps) {
             </Stack>
           </Stack>
 
-          <Divider />
-
           <Box
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
-              gap: { xs: 2.5, md: 4 },
+              gap: { xs: 2, md: 2.5 },
             }}
           >
             {dictionary.hero.metrics.map((metric) => (
-              <Box key={metric.label}>
+              <Paper
+                key={metric.label}
+                variant="outlined"
+                sx={{
+                  p: { xs: 2.5, md: 3 },
+                  borderTop: '2px solid',
+                  borderTopColor: 'primary.main',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'flex-start',
+                  transition: 'border-color 180ms ease, transform 180ms ease',
+                  '&:hover': {
+                    borderColor: 'primary.main',
+                  },
+                  '@media (prefers-reduced-motion: no-preference)': {
+                    '&:hover': {
+                      transform: 'translateY(-2px)',
+                    },
+                  },
+                }}
+              >
                 <Typography
                   variant="h3"
                   component="p"
                   color="primary.main"
-                  sx={{ fontSize: { xs: '1.8rem', md: '2.15rem' }, mb: 0.5 }}
+                  sx={{
+                    fontSize: { xs: '2rem', md: '2.5rem' },
+                    lineHeight: 1.1,
+                    letterSpacing: '-0.03em',
+                    fontVariantNumeric: 'tabular-nums',
+                    mb: 1,
+                  }}
                 >
                   {metric.value}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.95rem' }}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ fontSize: '0.95rem', lineHeight: 1.5 }}
+                >
                   {metric.label}
                 </Typography>
-              </Box>
+              </Paper>
             ))}
           </Box>
         </Stack>

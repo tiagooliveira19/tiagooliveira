@@ -59,6 +59,7 @@ export interface Dictionary {
     contact: string;
     openMenu: string;
     closeMenu: string;
+    primaryLabel: string;
   };
   theme: {
     toDark: string;
@@ -72,7 +73,6 @@ export interface Dictionary {
   hero: {
     kicker: string;
     name: string;
-    location: string;
     lead: string;
     ctaCv: string;
     ctaContact: string;
@@ -92,6 +92,7 @@ export interface Dictionary {
     title: string;
     intro: string;
     filterLabel: string;
+    showingCount: (visibleCount: number, totalCount: number) => string;
     filters: Record<RoleFilter, string>;
     items: ExperienceItem[];
   };
@@ -121,9 +122,6 @@ export interface Dictionary {
   contact: {
     title: string;
     intro: string;
-    linkedin: string;
-    github: string;
-    email: string;
     copyEmail: string;
     emailCopied: string;
     emailCopyError: string;

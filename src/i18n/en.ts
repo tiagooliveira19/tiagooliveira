@@ -16,6 +16,7 @@ export const en: Dictionary = {
     contact: 'Contact',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
+    primaryLabel: 'Primary navigation',
   },
   theme: {
     toDark: 'Switch to dark mode',
@@ -29,7 +30,6 @@ export const en: Dictionary = {
   hero: {
     kicker: 'Backend · Tech Lead · Product Owner',
     name: 'Tiago Oliveira',
-    location: 'Juiz de Fora, MG · Brazil',
     lead: '10 years building scalable systems across fintech, healthtech and edtech — focused on backend, architecture and technical leadership.',
     ctaCv: 'Download resume',
     ctaContact: 'Get in touch',
@@ -84,6 +84,8 @@ export const en: Dictionary = {
     title: 'Professional Experience',
     intro: 'Track record across high-impact digital products, combining backend engineering, technical leadership and product vision.',
     filterLabel: 'Filter experience by role',
+    showingCount: (visibleCount: number, totalCount: number) =>
+      `Showing ${visibleCount} of ${totalCount} experiences`,
     filters: {
       all: 'All',
       backend: 'Backend',
@@ -163,9 +165,9 @@ export const en: Dictionary = {
     ],
   },
   education: {
-    title: 'Education & certifications',
+    title: 'Education & Certifications',
     intro: 'Academic background and certifications supporting engineering, leadership and product management.',
-    academicTitle: 'Academic education',
+    academicTitle: 'Academic Education',
     certificationsTitle: 'Certifications',
     academic: [
       {
@@ -188,10 +190,10 @@ export const en: Dictionary = {
     ],
   },
   skills: {
-    title: 'Stack & skills',
+    title: 'Stack & Skills',
     intro: 'Tools I use and capabilities I apply day to day.',
-    stackTitle: 'Tech stack',
-    competenciesTitle: 'Core competencies',
+    stackTitle: 'Tech Stack',
+    competenciesTitle: 'Core Competencies',
     stack: [
       {
         title: 'Backend',
@@ -254,7 +256,7 @@ export const en: Dictionary = {
     ],
   },
   downloads: {
-    title: 'Resume download',
+    title: 'Resume Download',
     intro: 'English resume available to preview in the browser or download as PDF.',
     downloadAction: 'Download PDF',
     previewAction: 'Preview',
@@ -271,9 +273,6 @@ export const en: Dictionary = {
   contact: {
     title: 'Contact',
     intro: 'Let’s talk about backend challenges, architecture, product or technical leadership.',
-    linkedin: 'LinkedIn',
-    github: 'GitHub',
-    email: 'Email',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied to clipboard.',
     emailCopyError: 'Could not copy email automatically.',

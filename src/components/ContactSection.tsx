@@ -51,18 +51,18 @@ export function ContactSection({ dictionary }: ContactSectionProps) {
           intro={dictionary.contact.intro}
         />
 
-        <Stack spacing={2.5} alignItems="flex-start">
+        <Stack spacing={1.5} alignItems="flex-start">
           <Link
             href={CONTACT_LINKS.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             underline="none"
-            aria-label={dictionary.contact.linkedin}
             onClick={() => trackEvent('contact_click', { channel: 'linkedin' })}
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 1.5,
+              py: 0.75,
               color: 'text.primary',
               '&:hover': { color: 'primary.main' },
             }}
@@ -78,12 +78,12 @@ export function ContactSection({ dictionary }: ContactSectionProps) {
             target="_blank"
             rel="noopener noreferrer"
             underline="none"
-            aria-label={dictionary.contact.github}
             onClick={() => trackEvent('contact_click', { channel: 'github' })}
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 1.5,
+              py: 0.75,
               color: 'text.primary',
               '&:hover': { color: 'primary.main' },
             }}
@@ -98,12 +98,12 @@ export function ContactSection({ dictionary }: ContactSectionProps) {
             <Link
               href={`mailto:${CONTACT_LINKS.email}`}
               underline="none"
-              aria-label={dictionary.contact.email}
               onClick={() => trackEvent('contact_click', { channel: 'email' })}
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 1.5,
+                py: 0.75,
                 color: 'text.primary',
                 '&:hover': { color: 'primary.main' },
               }}
@@ -125,7 +125,7 @@ export function ContactSection({ dictionary }: ContactSectionProps) {
               startIcon={copied ? <CheckRoundedIcon fontSize="small" /> : <ContentCopyRoundedIcon fontSize="small" />}
               onClick={handleCopyEmail}
               className="no-print"
-              sx={{ py: 0.45, px: 1.25, fontSize: '0.85rem' }}
+              sx={{ minHeight: 40, px: 1.25, fontSize: '0.85rem' }}
             >
               {dictionary.contact.copyEmail}
             </Button>
